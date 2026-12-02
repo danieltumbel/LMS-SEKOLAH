@@ -2,25 +2,34 @@
 
 namespace App\Modules\Classroom\Models;
 
-use App\Models\Concerns\BelongsToTenant;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use App\Models\User;
 
 class Kelas extends Model
 {
-    use BelongsToTenant;
-
     protected $table = 'classes';
 
     protected $fillable = [
-        'school_id', 'guru_id', 'nama', 'mata_pelajaran',
-        'deskripsi', 'kode_undangan', 'perlu_persetujuan', 'status',
+        'school_id',
+        'guru_id',
+        'wali_kelas_id',
+        'nama',
+        'mata_pelajaran',
+        'tahun_ajaran',
+        'semester',
+        'kapasitas',
+        'deskripsi',
+        'kode_undangan',
+        'perlu_persetujuan',
+        'status',
     ];
 
-    protected $casts = ['perlu_persetujuan' => 'boolean'];
+    protected $casts = [
+        'perlu_persetujuan' => 'boolean',
+    ];
 
     public function scopeAktif(Builder $query): Builder
     {
@@ -30,6 +39,11 @@ class Kelas extends Model
     public function guru(): BelongsTo
     {
         return $this->belongsTo(User::class, 'guru_id');
+    }
+
+    public function waliKelas(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'wali_kelas_id');
     }
 
     public function enrollments(): HasMany

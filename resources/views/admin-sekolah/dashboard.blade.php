@@ -77,10 +77,10 @@
                         <tbody class="divide-y divide-gray-100">
                             @forelse ($progresKelas ?? [] as $item)
                                 <tr>
-                                    <td class="py-3.5">
-                                        <p class="font-semibold text-gray-800">{{ $item->name }}</p>
-                                        <p class="text-[11px] text-gray-400">{{ $item->subject->name ?? '-' }}</p>
-                                    </td>
+                                  <td class="py-3.5">
+                                    <p class="font-semibold text-gray-800">{{ $item->nama ?? '-' }}</p>
+                                    <p class="text-[11px] text-gray-400">{{ $item->mata_pelajaran ?? '-' }}</p>
+                                 </td>
                                     <td class="py-3.5 text-gray-400">-</td>
                                     <td class="py-3.5">
                                         <div class="flex items-center gap-2">

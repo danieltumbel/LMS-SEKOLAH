@@ -26,7 +26,7 @@ class AuthenticatedSessionController extends Controller
 
         return match ($role) {
             'super_admin'  => redirect()->route('super-admin.dashboard'),
-            'school_admin', 'admin' => redirect()->route('admin.dashboard'),
+            'school_admin', 'admin' => redirect()->route('admin-sekolah.dashboard'),
             'teacher', 'guru' => redirect()->route('guru.dashboard'),
             'student', 'siswa' => redirect()->route('siswa.dashboard'),
             default => redirect()->route('dashboard'),
