@@ -43,7 +43,22 @@ class ManageUsers extends Component
     private function currentSchoolId(): int
     {
         $user = Auth::user();
-        return (int) ($user->school_id ?? $user->tenant_id ?? 1);
+        return (int) ($user->school_id ?? $user->tenant_id ?? 0);
+    }
+
+    public function boot(): void
+    {
+        $user = Auth::user();
+        abort_unless($user && in_array($user->role, ['school_admin', 'admin'], true), 403);
+    }
+
+    public function scopedUsers()
+    {
+        $kolom = Schema::hasColumn('users', 'school_id') ? 'school_id' : 'tenant_id';
+
+        return User::query()
+        ->where($kolom, $this->currentSchoolId())
+        ->wherein('role', [Role::Teacher->value, Role::Student->value]);
     }
 
     public function updatingSearch(): void
